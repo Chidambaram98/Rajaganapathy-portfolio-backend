@@ -16,7 +16,7 @@ connectDB();
 
 // In server.js
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://localhost:5173', 'https://chidambaram-portfolio-backend.onrender.com'],
+  origin: ['http://localhost:3000', 'http://localhost:5173', "https://chidambaram-portfolio.vercel.app"],
   credentials: true,
   methods: ['GET', 'POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
