@@ -27,22 +27,6 @@ router.post('/contact', async (req, res) => {
     const contact = new Contact({ name, email, message });
     await contact.save();
 
-    // Send email to admin
-    // await transporter.sendMail({
-    //   from: process.env.EMAIL_USER,
-    //   to: process.env.EMAIL_USER,
-    //   subject: `New Contact: ${name}`,
-    //   text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`
-    // });
-
-    // // Send confirmation to user
-    // await transporter.sendMail({
-    //   from: process.env.EMAIL_USER,
-    //   to: email,
-    //   subject: 'Thanks for contacting!',
-    //   text: `Hi ${name},\n\nThanks for your message. I'll reply within 24-48 hours.\n\nBest,\nChidambaram S`
-    // });
-
     res.json({ success: true, message: 'Message sent!' });
 
   } catch (error) {
@@ -63,13 +47,13 @@ router.get('/contacts', async (req, res) => {
 
 // Download resume
 router.get('/resume', (req, res) => {
-  const resumePath = './public/resume.pdf';
+  const resumePath = './public/raja_ganapathy_resume.pdf';
   
   if (!fs.existsSync(resumePath)) {
     return res.status(404).json({ error: 'Resume not found' });
   }
 
-  res.download(resumePath, 'Chidambaram-Resume.pdf');
+  res.download(resumePath, 'Raja-Ganapathy-Resume.pdf');
 });
 
 // Health check

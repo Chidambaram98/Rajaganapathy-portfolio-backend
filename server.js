@@ -9,14 +9,9 @@ const app = express();
 // Connect to MongoDB
 connectDB();
 
-// Middleware
-// app.use(cors({
-//   origin: process.env.FRONTEND_URL || 'http://localhost:3000'
-// }));
-
 // In server.js
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://localhost:5173', "https://chidambaram-portfolio.vercel.app"],
+  origin: ['https://rajaganapathy-portfolio.vercel.app'],
   credentials: true,
   methods: ['GET', 'POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
